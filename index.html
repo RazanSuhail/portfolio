@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>By Rose Studio — Portfolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100dvh;
+      background: #0b1320;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      gap: 12px;
+    }
+
+    .viewer {
+      width: 100%;
+      max-width: 980px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .frame {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #111b2e;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 80dvh;
+      object-fit: contain;
+      transition: opacity 0.16s ease;
+    }
+
+    .fade-out {
+      opacity: 0.25;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #2563eb;
+      color: #fff;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .counter {
+      min-width: 72px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .credit {
+      font-size: 12px;
+      color: #94a3b8;
+      letter-spacing: 0.3px;
+    }
+  </style>
+</head>
+<body>
+  <main class="viewer">
+    <div class="frame">
+      <img id="slide" src="1.PNG" alt="By Rose Studio work" />
+    </div>
+
+    <div class="controls">
+      <button id="prevBtn" type="button">Prev</button>
+      <div id="counter" class="counter">1 / 10</div>
+      <button id="nextBtn" type="button">Next</button>
+    </div>
+
+    <div class="credit">By Rose Studio</div>
+  </main>
+
+  <script>
+    const total = 10;
+    const extensions = ["PNG", "png", "jpg", "jpeg", "webp"];
+    let current = 1;
+
+    const imgEl = document.getElementById("slide");
+    const counterEl = document.getElementById("counter");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function loadImage(index, extIndex = 0) {
+      if (extIndex >= extensions.length) return;
+      const ext = extensions[extIndex];
+      imgEl.onerror = () => loadImage(index, extIndex + 1);
+      imgEl.src = `${index}.${ext}`;
+    }
+
+    function render(index) {
+      current = ((index - 1 + total) % total) + 1;
+      imgEl.classList.add("fade-out");
+      setTimeout(() => {
+        loadImage(current, 0);
+        counterEl.textContent = `${current} / ${total}`;
+        imgEl.classList.remove("fade-out");
+      }, 120);
+    }
+
+    prevBtn.addEventListener("click", () => render(current - 1));
+    nextBtn.addEventListener("click", () => render(current + 1));
+
+    loadImage(1, 0);
+  </script>
+</body>
+</html>
